@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.dracenw.asvo.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "io.github.dracenw.asvo.mixin.AsvoMixinPlugin",
+  "client": [
+    "GameRendererUpscaleMixin",
+    "IrisPackShadowDirectivesMixin",
+    "IrisRenderTargetsMixin",
+    "IrisVulkanGraphicsPipelineMixin",
+    "NativeLibrariesBootstrapMixin",
+    "VulkanCommandEncoderMixin",
+    "VulkanDeviceMixin",
+    "VulkanFeatureSetsMixin",
+    "VulkanGpuBufferDirectMixin",
+    "VulkanGpuTextureMixin",
+    "VulkanRenderPassMixin",
+    "VulkanRenderPipelineMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

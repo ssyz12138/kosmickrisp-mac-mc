@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "On Apple Silicon + macOS 26+, stages a bundled Mesa KosmicKrisp Vulkan driver and rebinds LWJGL to it automatically using Java 25 FFM setenv, plus Apple Silicon rendering optimizations: UMA zero-copy uploads, TBDR RenderPass stitching, SPIR-V FP16 shaders, persistent VkPipelineCache and MetalFX/CAS upscaling with dynamic resolution.",
+  "authors": [
+    "ssyz12138",
+    "Dracen-W (ASVO optimizations)"
+  ],
+  "license": "MIT",
+  "icon": "assets/kosmickrisp-forcer/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "preLaunch": [
+      "dev.kosmickrisp.forcer.KosmickrispForcer"
+    ],
+    "client": [
+      "io.github.dracenw.asvo.fabric.AsvoFabricClient"
+    ],
+    "sodium:config_api_user": [
+      "io.github.dracenw.asvo.config.AsvoSodiumConfigEntryPoint"
+    ]
+  },
+  "mixins": [
+    "asvo.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.4",
+    "java": ">=25"
+  },
+  "recommends": {
+    "sodium": ">=0.9.4",
+    "iris": ">=1.12.3"
+  }
+}

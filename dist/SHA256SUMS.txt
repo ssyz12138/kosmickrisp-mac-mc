@@ -1,0 +1,9 @@
+bfe1737dde8ce643dd716218223bfb7d5b2c5bb3f67e792efe8cefc450720ce9  kosmickrisp-forcer-1.0.0+mc26.4-fabric.jar
+62f4a3056655197dc3d0fd353b2a1d0ce7c46971f760e201e05157bf49413ab0  kosmickrisp-forcer-1.0.0+mc26.4-sources.jar
+c020810e5f549ab33b0688385a6573082098b3312f3edf6877c072b666e3a22f  kosmickrisp-forcer-1.1.0+mc26.4-fabric.jar
+62f4a3056655197dc3d0fd353b2a1d0ce7c46971f760e201e05157bf49413ab0  kosmickrisp-forcer-1.1.0+mc26.4-sources.jar
+8dfd5926b2a2454010c5bc8085f0c1be30c909da2a31a4072a7ae81663436ca7  kosmickrisp-forcer-1.1.1+mc26.4-fabric.jar
+c77fd1bbbefe575afedc112b5938a0b5e041bdfe415c72c59b146bfe70a09470  kosmickrisp-forcer-1.1.1+mc26.4-sources.jar
+2d4ce92d69fb99de9ad83e096b5c3018dfb0fe78817a73384a7a44c3a2245735  kosmickrisp-forcer-1.0.0+mc26.4-source.zip
+705be939c1716177a0658dd8a83ff584e3cca5aec48b1f7d11a279b2b31ef19c  kosmickrisp-forcer-1.1.0+mc26.4-source.zip
+04a3dcbbc50e3b454d956684f742da70640a1442d08c508588477c35770116ae  kosmickrisp-forcer-1.1.1+mc26.4-source.zip

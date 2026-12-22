@@ -1,0 +1,112 @@
+plugins {
+    id 'java'
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+group = project.maven_group
+version = project.mod_version
+
+base {
+    archivesName = project.mod_id
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
+loom {
+    runs {
+        client {
+            // Java 25 FFM needs native access. The vanilla 26.4 launcher already passes this.
+            vmArg '--enable-native-access=ALL-UNNAMED'
+            // Auto-join the saved test world so render-path tests are deterministic
+            // (the consistent-depth 3D HUD path only runs in-world, first person).
+            programArgs '--quickPlaySingleplayer', 'New World'
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // Sodium's config API backs the in-game "Video Settings" page. Minecraft 26.4
+    // ships official mappings on Fabric (identity remap), so plain configurations
+    // are sufficient: no loom mod* remap configurations are needed.
+    implementation "maven.modrinth:sodium:${project.sodium_version}"
+
+    // Full client runtime for ./gradlew runClient: verifies the Iris mixins, the
+    // MetalFX/CAS upscale path and Sodium's settings page end to end.
+    runtimeOnly "maven.modrinth:iris:${project.iris_version}"
+    runtimeOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+processResources {
+    def props = [
+            mod_id           : project.mod_id,
+            mod_name         : project.mod_name,
+            mod_version      : project.mod_version,
+            minecraft_version: project.minecraft_version,
+    ]
+    inputs.properties(props)
+    filesMatching('fabric.mod.json') {
+        expand(props)
+    }
+}
+
+tasks.named('jar', Jar) {
+    archiveFileName = "${project.mod_id}-${project.version}-fabric.jar"
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    from('LICENSE')
+    from('THIRD_PARTY_NOTICES.md') {
+        into 'META-INF'
+    }
+    from('licenses') {
+        into 'META-INF/licenses'
+    }
+}
+
+tasks.named('sourcesJar', Jar) {
+    archiveFileName = "${project.mod_id}-${project.version}-sources.jar"
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+publishing {
+    publications {
+        create('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        // Add repositories to publish to here.
+    }
+}
