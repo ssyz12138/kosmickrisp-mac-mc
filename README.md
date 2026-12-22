@@ -27,28 +27,7 @@ Sodium/Iris 都是**可选**的：没有 Sodium 时设置页不出现，没有 I
    `.minecraft/cache/kosmickrisp-forcer/driver/mesa-kosmickrisp-1.4.368-5c23a0a-arm64/`，
    并生成配置文件 `config/asvo.properties`。
 
-启动成功时 `latest.log` 中应看到（实测输出）：
 
-```text
-[KosmicKrisp Forcer] Using bundled Mesa KosmicKrisp through the Vulkan loader at .../libvulkan.1.dylib (ICD: .../kosmickrisp_icd.json).
-    VK_DRIVER_FILES was set with Java 25 FFM setenv; org.lwjgl.vulkan.libname was rebound from '<unset>' to ...
-[ASVO] Bundled KosmicKrisp already staged by the pre-launch bootstrap; armed MetalFX Spatial (MESA_KK_MFX=1), loader=...
-[ASVO] Initialized (Fabric 26.4) on ... | active=true (pipelineCache=true, umaZeroCopy=true, tbdrMemoryless=true, fp16Shaders=true, renderScale=0.75, upscaler=auto)
-[ASVO] VkPipelineCache ready for [Apple M5 Pro] (Vulkan 1.4.368, ...)
-[ASVO] ASVO shader FP16 capability: VK12 shaderFloat16=true (mode=OpCapability Float16 / half)
-(Minecraft) Using graphics backend Vulkan, using drivers: 1.4.368 KosmicKrisp Mesa 27.0.0-devel (git-6207938d45)
-(Iris) GPU: Apple M5 Pro (Vulkan 1.4.368 KosmicKrisp Mesa 27.0.0-devel (git-6207938d45))
-```
-
-进入世界并退出时会打印优化统计（实测）：
-
-```text
-[ASVO] 3D Spatial Upscaler active: 1196x672 -> 1708x960 (scale=0.7, pixels=-51%, mode=metalfx-spatial)
-[ASVO] DRS adjusted 3D render scale: 70% -> 80% (ema=8.4 ms, target=16.7 ms)
-[ASVO] UMA summary: zeroCopyBuffers=66 (3818 KB staged-eliminated), narrowedWriteBarriers=22108, coalescedWriteBarriers=10338
-[ASVO] TBDR summary: ... stitchedRenderPasses=9863, stitchAliasingBreaks=0, redirectedBufferWrites=0
-[ASVO] Shader FP16 summary: inspected=478, optimizedFragment=239, ... prunedIsolated=2219, ...
-```
 
 ## 优化特性
 
